@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فندق الكلاب الفاخر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --brown-dark: #5D4037;
+            --brown-primary: #8D6E63;
+            --beige-light: #F5F5DC;
+            --orange-vibrant: #FF8C00;
+            --orange-soft: #FFB74D;
+            --text-dark: #3E2723;
+            --bg-main: #FFFBF2;
+            --glass-bg: rgba(255, 255, 255, 0.8);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar Styles */
+        nav {
+            background-color: var(--brown-dark);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--orange-soft);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links li {
+            position: relative;
+        }
+
+        .nav-links a {
+            color: var(--beige-light);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange-vibrant);
+        }
+
+        /* Dropdown Logic */
+        .dropdown {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: var(--brown-primary);
+            min-width: 180px;
+            display: none;
+            flex-direction: column;
+            border-radius: 8px;
+            margin-top: 10px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .nav-links li:hover .dropdown {
+            display: flex;
+        }
+
+        .dropdown a {
+            padding: 0.8rem 1.2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+        }
+
+        .dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        .dropdown a:hover {
+            background-color: var(--brown-dark);
+        }
+
+        /* Layout Sections */
+        section {
+            display: none;
+            padding: 4rem 10%;
+            min-height: 80vh;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Hero Image Enhancement */
+        .hero-banner {
+            width: 100%;
+            height: 450px;
+            position: relative;
+            background: url('https://png.pngtree.com/thumb_back/fw800/background/20230527/pngtree-brown-and-white-pitbull-type-dog-sits-on-a-green-meadow-image_2689223.jpg') no-repeat center center/cover;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 3rem;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.5s ease;
+        }
+
+        .hero-banner::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.4));
+            backdrop-filter: blur(1px);
+        }
+
+        .hero-banner:hover {
+            transform: scale(1.02);
+        }
+
+        .hero-banner-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 600px;
+        }
+
+        /* Services Enhancement */
+        .card-image-box {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card:hover .card-image-box img {
+            transform: scale(1.1);
+        }
+
+        /* Home Page */
+        #home {
+            text-align: center;
+            background: linear-gradient(135deg, var(--beige-light) 0%, #fff 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding-top: 0;
+            /* Align hero banner to top */
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            color: var(--brown-dark);
+            margin-bottom: 1.5rem;
+            font-weight: 800;
+        }
+
+        .hero-desc {
+            font-size: 1.4rem;
+            max-width: 800px;
+            color: var(--brown-primary);
+            line-height: 1.8;
+        }
+
+        /* Cards and Lists */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(93, 64, 55, 0.08);
+            border-right: 6px solid var(--orange-vibrant);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            color: var(--brown-dark);
+            margin-bottom: 1rem;
+            font-size: 1.6rem;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card ul li {
+            padding: 0.5rem 0;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+        }
+
+        .card ul li::before {
+            content: "🐾";
+            margin-left: 10px;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            background: var(--glass-bg);
+            padding: 3rem;
+            border-radius: 30px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-insta {
+            display: inline-flex;
+            align-items: center;
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            margin: 2rem 0;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-insta:hover {
+            transform: scale(1.05);
+        }
+
+        .numbers {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--brown-dark);
+            margin: 1rem 0;
+        }
+
+        .rating-box {
+            margin: 2rem 0;
+        }
+
+        .stars {
+            font-size: 2rem;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        .stars span:hover,
+        .stars span.active {
+            color: #FFD700;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 15px;
+            border: 2px solid var(--beige-light);
+            margin-top: 1rem;
+            resize: none;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background-color: var(--orange-vibrant);
+            color: white;
+            border: none;
+            padding: 0.8rem 2.5rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 700;
+            margin-top: 1rem;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--brown-dark);
+        }
+
+        /* Responsive Mobile Nav */
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <a href="#" onclick="showSection('home')" class="logo">فندق الكلاب</a>
+        <ul class="nav-links">
+            <li><a onclick="showSection('home')">الرئيسية</a></li>
+            <li><a onclick="showSection('services')">الخدمات</a></li>
+            <li>
+                <a>الحزم</a>
+                <div class="dropdown">
+                    <a onclick="showSection('pkg-premium')">حزم مميزة</a>
+                    <a onclick="showSection('pkg-classic')">حزم كلاسيكية</a>
+                    <a onclick="showSection('pkg-daily')">حزم يومية</a>
+                </div>
+            </li>
+            <li><a onclick="showSection('contact')">اتصل بنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Banner (Only for Home Page) -->
+    <div id="main-banner" class="hero-banner">
+        <div class="hero-banner-content">
+            <h2 style="font-size: 2rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5);">أفضل رعاية لصديقك الوفي</h2>
+            <p>نحن هنا لجعل إقامة كلبك تجربة لا تُنسى</p>
+        </div>
+    </div>
+
+    <!-- Home Section -->
+    <section id="home" class="active">
+        <h1 class="hero-title">مرحباً بكم في فندقنا الفاخر للكلاب</h1>
+        <p class="hero-desc">
+            نحن نقدم بيئة آمنة، مريحة، ومليئة بالحب لصديقك الأليف.
+            من خلال خدماتنا المتكاملة والحزم المتنوعة، نضمن بقاء كلبك سعيداً ونشيطاً طوال فترة إقامته لدينا.
+            الفندق مجهز بأحدث المرافق للعناية، اللعب، والراحة التامة.
+        </p>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <h2 style="text-align:center; color: var(--brown-dark); margin-bottom: 2rem;">خدماتنا المتوفرة</h2>
+        <div class="grid-container">
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.Y1lydPRCNLF5P0WHK-QmaAHaEK?pid=Api&P=0&h=220"
+                        alt="حلاقة واستحمام">
+                </div>
+                <h3>صالة للحلاقة والاستحمام</h3>
+                <p>جلسات تنظيف عميقة وعناية بالشعر لضمان مظهر رائع ونظافة مثالية.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://i.pinimg.com/736x/47/42/fd/4742fd4bbda083c403e156cf55da7c1a.jpg" alt="غرف نوم">
+                </div>
+                <h3>غرف نوم فاخرة</h3>
+                <p>مساحات خاصة مريحة ومكيفة للنوم بعمق وهدوء تام.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box" style="position: relative;">
+                    <!-- The user asked to remove text from this image. We use object-position and overflow:hidden to focus on the yard area -->
+                    <img src="https://opensooq-images.os-cdn.com/previews/0x720/55/b7/55b79b8c05ae4a9999569183c9b1b77f86c9d2d737142919d7405783101c830d.jpg.webp"
+                        alt="ساحات لعب" style="object-position: center 30%;">
+                </div>
+                <h3>ساحات لعب واسعة</h3>
+                <p>مناطق خارجية وداخلية مجهزة بالألعاب المناسبة لتفريغ طاقة الكلاب.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.sORBYsC3CDnW7YMgiXi9LAAAAA?pid=Api&P=0&h=220"
+                        alt="خدمة التوصيل">
+                </div>
+                <h3>خدمة التوصيل</h3>
+                <p>نوفر خدمة نقل آمنة وسريعة من وإلى باب منزلك لراحتكم.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.Pmx0kdJqnjA6FBGyeUA7fQHaEo?pid=Api&P=0&h=220"
+                        alt="خدمات بيطرية">
+                </div>
+                <h3>خدمات بيطرية</h3>
+                <p>فريق طبي متخصص لمتابعة الحالة الصحية وتقديم الرعاية الطبية اللازمة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Premium Package Section -->
+    <section id="pkg-premium">
+        <h2 style="text-align:center; color: var(--brown-dark); margin-bottom: 2rem;">الحزمة المميزة (Premium)</h2>
+        <div class="grid-container">
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://png.pngtree.com/thumb_back/fh260/background/20230611/pngtree-doberman-pinscher-and-miniature-dachshund-puppy-dogs-on-a-walk-in-photo-image_3040416.jpg"
+                        alt="المشي">
+                </div>
+                <h3>المشي أربع مرات يومياً</h3>
+                <p>جولات خارجية ممتعة بمعدل 4 مرات لتوفير النشاط والحركة اللازمة.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://dokansa.com/wp-content/uploads/2025/01/%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%84%D8%B9%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9-%D9%84%D9%84%D9%83%D9%84%D8%A7%D8%A8.webp"
+                        alt="أنشطة ومساحة عشب">
+                </div>
+                <h3>أنشطة بدنية ومساحة خاصة</h3>
+                <p>ممارسة 4 أنشطة ذهنية وبدنية مع توفير مساحة عشب خاصة وحصرية للعب.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://shihabvet.com/media/catalog/category/Dog_Treats.png" alt="مكافآت">
+                </div>
+                <h3>مكافآت وحلوى</h3>
+                <p>تقديم مكافآت شهية وحلوى صحية حسب الاتفاق مع المالك لتشجيع السلوك الإيجابي.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classic Package Section -->
+    <section id="pkg-classic">
+        <h2 style="text-align:center; color: var(--brown-dark); margin-bottom: 2rem;">الحزمة الكلاسيكية (Classic)</h2>
+        <div class="grid-container">
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://png.pngtree.com/thumb_back/fh260/background/20230611/pngtree-doberman-pinscher-and-miniature-dachshund-puppy-dogs-on-a-walk-in-photo-image_3040416.jpg"
+                        alt="المشي">
+                </div>
+                <h3>المشي ثلاث مرات يومياً</h3>
+                <p>روتين يومي نشط يشمل 3 جولات للمشي في الهواء الطلق.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://dokansa.com/wp-content/uploads/2025/01/%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1-%D8%A7%D9%84%D8%A7%D9%84%D8%B9%D8%A7%D8%A8-%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A9-%D9%84%D9%84%D9%83%D9%84%D8%A7%D8%A8.webp"
+                        alt="أنشطة">
+                </div>
+                <h3>أنشطة متنوعة</h3>
+                <p>ممارسة 3 أنشطة متنوعة يومياً تجمع بين اللعب والتدريب البسيط.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://mybayutcdn.bayut.com/mybayut/wp-content/uploads/%D8%A3%D9%81%D8%B6%D9%84-%D9%81%D9%86%D8%A7%D8%AF%D9%82-%D8%A7%D9%84%D8%AD%D9%8A%D9%88%D8%A7%D9%86%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%84%D9%8A%D9%81%D8%A9-%D9%81%D9%8A-%D8%AF%D8%A8%D9%8A-_-Body-1-24-10-22_ar-1024x640.jpg"
+                        alt="حظيرة لعب">
+                </div>
+                <h3>حظيرة لعب داخلية</h3>
+                <p>منطقة لعب داخلية آمنة ومؤمنة تماماً لممارسة الألعاب الجماعية.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://tse2.mm.bing.net/th/id/OIP.9jRtPFyG3BqE0o62zo_11QHaDN?pid=Api&P=0&h=220"
+                        alt="منطقة استرخاء">
+                </div>
+                <h3>منطقة للاسترخاء</h3>
+                <p>مساحة هادئة مخصصة للراحة والنوم بعيداً عن صخب اللعب.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://awalef.com/wp-content/uploads/2022/09/Second-cut-around-their-faces.png"
+                        alt="جلسة حلاقة">
+                </div>
+                <h3>جلسة حلاقة وتنظيف</h3>
+                <p>جلسة شاملة للعناية بالمظهر والنظافة تشمل الحلاقة والتمشيط.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Package Section -->
+    <section id="pkg-daily">
+        <h2 style="text-align:center; color: var(--brown-dark); margin-bottom: 2rem;">الحزمة اليومية (Daily)</h2>
+        <div class="grid-container">
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://png.pngtree.com/thumb_back/fh260/background/20230611/pngtree-doberman-pinscher-and-miniature-dachshund-puppy-dogs-on-a-walk-in-photo-image_3040416.jpg"
+                        alt="المشي">
+                </div>
+                <h3>المشي مرتين يومياً</h3>
+                <p>جولتان يومياً للمشي لضمان حصول الكلب على نصيبه من النشاط.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://opensooq-images.os-cdn.com/previews/0x720/55/b7/55b79b8c05ae4a9999569183c9b1b77f86c9d2d737142919d7405783101c830d.jpg.webp"
+                        alt="منطقة لعب">
+                </div>
+                <h3>منطقة لعب مشتركة</h3>
+                <p>ساحة لعب خارجية مشتركة للتفاعل مع الكلاب الأخرى واللعب الجماعي.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://mybayutcdn.bayut.com/mybayut/wp-content/uploads/Damac-Hills-Dog-Park-_-Body1-ar10102022-1024x640.jpg"
+                        alt="مسار الرشاقة">
+                </div>
+                <h3>مسار الرشاقة (Agility Track)</h3>
+                <p>تحديات رياضية ممتعة عبر مسار مجهز لتدريبات الرشاقة والسرعة.</p>
+            </div>
+            <div class="card">
+                <div class="card-image-box">
+                    <img src="https://i.ytimg.com/vi/4ybK_IKgAdk/maxresdefault.jpg?sqp=-oaymwEmCIAKENAF8quKqQMa8AEB-AH-CYAC0AWKAgwIABABGGUgRihFMA8=&rs=AOn4CLANeESpbOsjZbNRHrPKl4JYXNsVfA"
+                        alt="حفرة رمال">
+                </div>
+                <h3>حفرة رمال للعب</h3>
+                <p>منطقة رملية مخصصة للعب والتنقيب الحر لإرضاء غرائز الكلب الطبيعية.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="contact-content">
+            <h2 style="color: var(--brown-dark);">تواصل معنا</h2>
+            <div class="numbers">
+                <p>خدمة العملاء: (00) 962-1234567</p>
+                <p>الحجوزات: (00) 962-7654321</p>
+            </div>
+
+            <a href="https://www.instagram.com/omar_yazan.09/?hl=en#" target="_blank" class="btn-insta">
+                تابعنا على إنستغرام
+            </a>
+
+            <div class="rating-box">
+                <p style="font-weight: 700; margin-bottom: 0.5rem;">تقييمك للموقع:</p>
+                <div class="stars" id="star-rating">
+                    <span onclick="rate(1)">★</span>
+                    <span onclick="rate(2)">★</span>
+                    <span onclick="rate(3)">★</span>
+                    <span onclick="rate(4)">★</span>
+                    <span onclick="rate(5)">★</span>
+                </div>
+            </div>
+
+            <div class="suggestions">
+                <p style="font-weight: 700;">اقتراحات المستخدمين:</p>
+                <textarea rows="4" placeholder="اكتب اقتراحك هنا..."></textarea>
+                <button class="submit-btn" onclick="alert('شكراً لاقتراحك!')">إرسال التقييم</button>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        function showSection(id) {
+            // Hide all sections
+            const sections = document.querySelectorAll('section');
+            sections.forEach(s => s.classList.remove('active'));
+
+            // Toggle Main Banner visibility
+            const banner = document.getElementById('main-banner');
+            if (id === 'home') {
+                banner.style.display = 'flex';
+            } else {
+                banner.style.display = 'none';
+            }
+
+            // Show target section
+            const target = document.getElementById(id);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function rate(n) {
+            const stars = document.querySelectorAll('.stars span');
+            stars.forEach((star, index) => {
+                if (index < n) {
+                    star.classList.add('active');
+                } else {
+                    star.classList.remove('active');
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>
